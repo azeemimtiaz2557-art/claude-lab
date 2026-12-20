@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101522">
+  <title>CreatorFlow — Video Automation</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div><div class="eyebrow">CREATOR WORKSPACE</div><h1>CreatorFlow</h1></div>
+      <span class="status"><i></i> Local prototype</span>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">ONE BRIEF. MANY WORKERS.</p>
+      <h2>Turn a topic into a video workflow.</h2>
+      <p class="muted">Plan long videos and Shorts, coordinate connected AI services, review the result, then publish only after your approval.</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><h3>New video project</h3><span class="step">01 / BRIEF</span></div>
+      <form id="project-form">
+        <label for="topic">Video topic</label>
+        <textarea id="topic" required maxlength="500" placeholder="Example: How the world's deepest ocean is explored"></textarea>
+        <div class="two">
+          <div><label for="format">Format</label><select id="format"><option value="long">Long documentary</option><option value="short">Short video</option><option value="both">Both</option></select></div>
+          <div><label for="duration">Target duration</label><select id="duration"><option value="60">60 seconds</option><option value="3">3 minutes</option><option value="8" selected>8 minutes</option><option value="15">15 minutes</option><option value="custom">Custom (set in brief)</option></select></div>
+        </div>
+        <div class="two">
+          <div><label for="language">Voice / language</label><select id="language"><option>English</option><option>Urdu</option><option>Roman Urdu</option><option>Other (specify in topic)</option></select></div>
+          <div><label for="platforms">Publishing targets</label><select id="platforms"><option value="both">YouTube + Rumble</option><option value="youtube">YouTube only</option><option value="rumble">Rumble only</option></select></div>
+        </div>
+        <button type="submit" class="primary">Create workflow brief <span>→</span></button>
+      </form>
+      <p class="hint">This first build saves a project brief on this device. It does not claim to generate or upload videos yet.</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><h3>Workflow pipeline</h3><span class="step">02 / ORCHESTRATION</span></div>
+      <div class="pipeline">
+        <article><b>01</b><div><strong>Research & fact-check</strong><small>Parallel research agents</small></div><em>Not connected</em></article>
+        <article><b>02</b><div><strong>Script & storyboard</strong><small>Draft, review, scene plan</small></div><em>Not connected</em></article>
+        <article><b>03</b><div><strong>Python video Skill</strong><small>Your existing Gemini Skill</small></div><em>Skill needed</em></article>
+        <article><b>04</b><div><strong>Voice & thumbnail</strong><small>Audio, artwork, captions</small></div><em>Not connected</em></article>
+        <article><b>05</b><div><strong>Render & quality check</strong><small>FFmpeg / render worker</small></div><em>Not connected</em></article>
+        <article><b>06</b><div><strong>Approval & publishing</strong><small>YouTube / Rumble</small></div><em>Approval required</em></article>
+      </div>
+    </section>
+
+    <section class="panel" id="projects-panel">
+      <div class="section-head"><h3>Saved projects</h3><span class="step">03 / YOUR QUEUE</span></div>
+      <div id="projects" class="empty">No projects yet. Create your first brief above.</div>
+    </section>
+
+    <footer>CreatorFlow · Private workspace · No publishing without your approval</footer>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>
